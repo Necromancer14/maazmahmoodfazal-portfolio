@@ -50,8 +50,8 @@
 }
 
 :root{--bg:#f5f4ef;--surface:#fbfaf7;--ink:#11161c;--muted:#5b6670;--line:#dcdad2;--wire:#a7aea9;--signal:#b45309;--ok:#0f766e;--ok-dot:#0f766e;--loop:#4b5bd6;--chip:#ebe9e2;--glow:rgba(15,118,110,.10);--grid:rgba(17,22,28,.05);color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#090c10;--surface:#10151b;--ink:#e7ecf0;--muted:#8d99a5;--line:#1e2731;--wire:#3b4a58;--signal:#f2a541;--ok:#4fd1b5;--ok-dot:#4fd1b5;--loop:#8b9cff;--chip:#18202a;--glow:rgba(79,209,181,.10);--grid:rgba(231,236,240,.04);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#090c10;--surface:#10151b;--ink:#e7ecf0;--muted:#8d99a5;--line:#1e2731;--wire:#3b4a58;--signal:#f2a541;--ok:#4fd1b5;--ok-dot:#4fd1b5;--loop:#8b9cff;--chip:#18202a;--glow:rgba(79,209,181,.10);--grid:rgba(231,236,240,.04);color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141a21;--surface:#1c242e;--ink:#eef2f5;--muted:#a3afba;--line:#2d3946;--wire:#51626f;--signal:#f2a541;--ok:#4fd1b5;--ok-dot:#4fd1b5;--loop:#8b9cff;--chip:#253040;--glow:rgba(79,209,181,.12);--grid:rgba(231,236,240,.05);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a21;--surface:#1c242e;--ink:#eef2f5;--muted:#a3afba;--line:#2d3946;--wire:#51626f;--signal:#f2a541;--ok:#4fd1b5;--ok-dot:#4fd1b5;--loop:#8b9cff;--chip:#253040;--glow:rgba(79,209,181,.12);--grid:rgba(231,236,240,.05);color-scheme:dark}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -326,17 +326,21 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 .xr .name{color:transparent;-webkit-text-stroke:1.2px var(--ok)}
 .xr .role{color:var(--ok)}
 .xr .note{font-size:.8rem;color:var(--ok);margin-top:6px}
-.graphbox{position:relative;height:460px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--surface) 70%,transparent);overflow:hidden}
+.graphbox{position:relative;height:500px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--surface) 70%,transparent);overflow:hidden}
 .graphbox canvas{position:absolute;inset:0;width:100%;height:100%}
-.graphbox .gh{position:absolute;left:16px;top:12px;font-size:.75rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;z-index:2}
-.gnode{position:absolute;transform:translate(-50%,-50%);z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:168px;font-size:.85rem;line-height:1.35;transition:width .4s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s,opacity .25s}
+.graphbox .gh{position:absolute;left:18px;top:14px;right:18px;z-index:2;line-height:1.3}.graphbox .gh b{display:block;font-size:1rem}.graphbox .gh span{font-size:.82rem;color:var(--muted)}
+.gi{position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px/22px Archivo,sans-serif;text-align:center;font-style:normal}
+.gnode.done{border-color:var(--ok)}
+.glegend{position:absolute;left:18px;bottom:12px;margin:0;padding:0;list-style:none;display:flex;gap:16px;font-size:.72rem;color:var(--muted);z-index:2}.glegend li{display:flex;align-items:center;gap:6px}.glegend i{width:8px;height:8px;border-radius:50%}
+.trace-h{margin:18px 0 0;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.trace{margin-top:8px}
+.gnode{position:absolute;transform:translate(-50%,-50%);z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;width:172px;font-size:.85rem;line-height:1.35;transition:width .4s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s,opacity .25s}
 .gnode b{display:block;font-size:.92rem}.gnode small{color:var(--muted)}
 .gnode:hover{border-color:var(--ok);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 14%,transparent)}
 .gnode .gm{max-height:0;overflow:hidden;color:var(--muted);transition:max-height .4s}
-.gnode.open{width:250px;border-color:var(--ok);z-index:5;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.gnode.open{width:230px;border-color:var(--ok);z-index:5;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .gnode.open .gm{max-height:200px;margin-top:6px}
 .gnode.human{border-style:dashed;border-color:var(--signal)}
-.graphbox.dim .gnode:not(.open){opacity:.4}
+
 .trace{display:grid;gap:7px;margin-top:18px;font-size:.74rem;color:var(--muted)}
 .tb{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center}
 .tb i{display:block;height:7px;border-radius:4px;background:var(--loop);margin-left:var(--o);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
@@ -344,8 +348,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 .in .tb i{width:var(--w)}
 .open-trace{margin-top:16px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.78rem;color:var(--ink)}
 .open-trace:hover{border-color:var(--ok)}
-.case-inner{max-height:170px;overflow:hidden;-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent);transition:max-height .7s cubic-bezier(.2,.8,.2,1)}
-.case.open .case-inner{max-height:4000px;-webkit-mask:none;mask:none}
+
 
 .case-peek{color:var(--muted);max-width:66ch;margin:0}
 .case{transition:background .3s}.case:hover{background:color-mix(in srgb,var(--surface) 50%,transparent)}
@@ -374,7 +377,6 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
           <p class="runline mono"><i></i>run: maaz-mahmood-fazal · status: in production</p>
           <h1 class="name">Maaz Mahmood Fazal</h1>
           <p class="role">AI Engineer · Forward Deployed Engineer</p>
-          <div class="xr" aria-hidden="true"><p class="runline mono"><i></i>run: maaz-mahmood-fazal · status: in production</p><p class="name">Maaz Mahmood Fazal</p><p class="role mono">model reads · code decides · person approves</p><p class="note mono">// 6+ yrs · 30+ projects · 100+ processes · discovery → production</p></div>
         </div>
         <p class="intro">I take operations problems from the first discovery workshop to AI systems running in production, and I stay to keep them running. For six years I have worked the way forward-deployed engineers do: mapping the real process with the people who run it, agreeing what done means, then designing, building, deploying and supporting the solution with my team. Today that means agents where the model reads and explains, code decides, and a person approves what matters.</p>
         <div class="actions">
@@ -383,13 +385,14 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
           <a class="btn" href="https://github.com/Necromancer14">See public code</a>
         </div>
       </div>
-      <div class="graphbox" id="graph" aria-label="Interactive map of my work">
-        <span class="gh mono">agent graph · click a node</span><canvas></canvas>
-        <div class="gnode" data-x=".5" data-y=".45"><b>Discovery → Production</b><small>6+ years, 30+ projects</small><div class="gm">Map the real process with the people who run it, then design, build, deploy and support.</div></div>
-        <div class="gnode" data-x=".22" data-y=".22"><b>COI agent</b><small>95% through the agent</small><div class="gm">Azure AI Foundry. LLM classifies, agent builds, a servicer approves.</div></div>
-        <div class="gnode" data-x=".78" data-y=".22"><b>Invoice Desk</b><small>0 unsafe approvals</small><div class="gm">LangGraph review flow, LangChain copilot, LangSmith evaluation.</div></div>
-        <div class="gnode human" data-x=".78" data-y=".78"><b>Person approves</b><small>human in the loop</small><div class="gm">Interrupts and approval queues wherever a wrong answer costs money.</div></div>
-        <div class="gnode" data-x=".22" data-y=".78"><b>TELUS · Distrivalto · IDRF</b><small>70% → 97%, +42% accuracy</small><div class="gm">UiPath, SAP, LLM tool calling and validation for North American clients.</div></div>
+      <div class="graphbox" id="graph" aria-label="How the systems I build work">
+        <div class="gh"><b>How every system I build works</b><span>Click a step for real examples from my projects</span></div><canvas></canvas>
+        <div class="gnode" data-x=".26" data-y=".30"><i class="gi">1</i><b>Request arrives</b><small>email, PDF, photo, portal</small><div class="gm">Certificate requests by email or portal. Saudi e-invoices as text, PDF, photo or UBL XML, in Arabic or English.</div></div>
+        <div class="gnode" data-x=".74" data-y=".30"><i class="gi">2</i><b>Model reads</b><small>understands, extracts</small><div class="gm">COI agent: an LLM classifies each request. Invoice Desk: LangChain extracts typed fields. The model never makes the final call.</div></div>
+        <div class="gnode" data-x=".74" data-y=".58"><i class="gi">3</i><b>Code decides</b><small>rules, checks, routing</small><div class="gm">Deterministic checks: 20 rule types, VAT math, dates, vendor IBAN, purchase orders. LangGraph routes each case.</div></div>
+        <div class="gnode human" data-x=".26" data-y=".58"><i class="gi">4</i><b>Person approves</b><small>only what is risky</small><div class="gm">A servicer approves every certificate. Risky invoices pause for review and resume after a decision, even across a restart.</div></div>
+        <div class="gnode done" data-x=".26" data-y=".84"><i class="gi">5</i><b>Done, and logged</b><small>audit trail, traces</small><div class="gm">Emailed and filed with an audit trail. Every model call, tool call and step traced. Shipped through CI/CD.</div></div>
+        <ul class="glegend mono"><li><i style="background:var(--ok)"></i>clean, no person needed</li><li><i style="background:var(--signal)"></i>needs a person</li><li><i style="background:var(--loop)"></i>sent back to retry</li></ul>
       </div>
     </div>
     <dl class="facts">
@@ -475,7 +478,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
           <h3>Certificate of insurance agent</h3>
           <p>Oz, for a US insurance client. 2026.</p>
           <div class="result"><strong>95%</strong><span>of requests complete through the agent</span></div>
-        <div class="trace mono" aria-hidden="true"><div class="tb "><span>llm.classify</span><i style="--o:0%;--w:18%"></i></div><div class="tb "><span>agent.orchestrate</span><i style="--o:18%;--w:30%"></i></div><div class="tb "><span>api.certificate</span><i style="--o:48%;--w:22%"></i></div><div class="tb h"><span>human.review</span><i style="--o:70%;--w:20%"></i></div><div class="tb ok"><span>email + file</span><i style="--o:90%;--w:10%"></i></div></div><button class="open-trace mono" type="button">open trace ▸</button></div>
+        <p class="trace-h mono">trace</p><div class="trace mono" aria-hidden="true"><div class="tb "><span>llm.classify</span><i style="--o:0%;--w:18%"></i></div><div class="tb "><span>agent.orchestrate</span><i style="--o:18%;--w:30%"></i></div><div class="tb "><span>api.certificate</span><i style="--o:48%;--w:22%"></i></div><div class="tb h"><span>human.review</span><i style="--o:70%;--w:20%"></i></div><div class="tb ok"><span>email + file</span><i style="--o:90%;--w:10%"></i></div></div></div>
         <div class="case-body"><div class="case-inner">
           <p>Servicers handled every certificate of insurance request by hand: read the email, work out what was being asked, build the certificate, send it and file it. I designed an agent that does the routine part and leaves the approval with a person.</p>
           <h4>How a request moves</h4>
@@ -514,7 +517,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
             <a class="btn" href="https://github.com/Necromancer14/invoice-desk">Read the code</a>
           </div>
           <p class="fine">The demo runs on a free server, so the first load can take about a minute. All data in it is made up.</p>
-        <div class="trace mono" aria-hidden="true"><div class="tb "><span>langchain.read</span><i style="--o:0%;--w:20%"></i></div><div class="tb "><span>rules.check ×20</span><i style="--o:20%;--w:25%"></i></div><div class="tb "><span>graph.route</span><i style="--o:45%;--w:12%"></i></div><div class="tb h"><span>interrupt()</span><i style="--o:57%;--w:28%"></i></div><div class="tb ok"><span>langsmith.trace</span><i style="--o:0%;--w:100%"></i></div></div><button class="open-trace mono" type="button">open trace ▸</button></div>
+        <p class="trace-h mono">trace</p><div class="trace mono" aria-hidden="true"><div class="tb "><span>langchain.read</span><i style="--o:0%;--w:20%"></i></div><div class="tb "><span>rules.check ×20</span><i style="--o:20%;--w:25%"></i></div><div class="tb "><span>graph.route</span><i style="--o:45%;--w:12%"></i></div><div class="tb h"><span>interrupt()</span><i style="--o:57%;--w:28%"></i></div><div class="tb ok"><span>langsmith.trace</span><i style="--o:0%;--w:100%"></i></div></div></div>
         <div class="case-body"><div class="case-inner">
           <p>A Saudi e-invoice review desk. Supplier invoices arrive as text, PDF, phone photo or UBL XML, in English, Arabic or both. The model reads the fields, code checks them against ZATCA e-invoicing fields, my vendor master and purchase orders, and a person approves anything risky. Every decision, human or automatic, is logged.</p>
           <figure class="shot">
@@ -557,7 +560,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
           <h3>feedback-agent</h3>
           <p>Public code. Python. 2026.</p>
           <div class="result"><strong>19 tests</strong><span>and a cross-validated evaluation you can rerun</span></div>
-        <div class="trace mono" aria-hidden="true"><div class="tb "><span>retrieve.bm25</span><i style="--o:0%;--w:30%"></i></div><div class="tb "><span>answer|abstain</span><i style="--o:30%;--w:30%"></i></div><div class="tb ok"><span>feedback.log</span><i style="--o:60%;--w:40%"></i></div></div><button class="open-trace mono" type="button">open trace ▸</button></div>
+        <p class="trace-h mono">trace</p><div class="trace mono" aria-hidden="true"><div class="tb "><span>retrieve.bm25</span><i style="--o:0%;--w:30%"></i></div><div class="tb "><span>answer|abstain</span><i style="--o:30%;--w:30%"></i></div><div class="tb ok"><span>feedback.log</span><i style="--o:60%;--w:40%"></i></div></div></div>
         <div class="case-body"><div class="case-inner">
           <p>A help-desk agent that answers from a knowledge base, says it does not know when nothing fits, and changes its answers from thumbs up, thumbs down and corrections. Every rating goes into a SQLite log, and the retrieval changes are rebuilt from that log, so any state can be reproduced.</p>
           <p>I report the result as it came out. Feedback on other questions did not help unseen ones, because the signal is lexical. It did fix the questions it was given.</p>
@@ -704,26 +707,24 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 (function(){
 var cur=document.getElementById('cur'),mx=-999,my=-999,root=document.documentElement,nb=document.getElementById('namebox');
 addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;cur.style.transform='translate('+mx+'px,'+my+'px)';root.style.setProperty('--mx',mx+'px');root.style.setProperty('--my',my+'px');
- cur.classList.toggle('big',!!e.target.closest('a,button,summary,.gnode,.case-meta,.stats li'));
- var r=nb.getBoundingClientRect();nb.style.setProperty('--x',(mx-r.left)+'px');nb.style.setProperty('--y',(my-r.top)+'px');});
+ cur.classList.toggle('big',!!e.target.closest('a,button,summary,.gnode,.case-meta,.stats li'));});
 // reveal + trace bars
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
 document.querySelectorAll('.stats,.live,.case,.jobs,.more,.timeline,.skills,.creds,.sec-title').forEach(function(el){el.classList.add('reveal');io.observe(el);});
 // count up
 document.querySelectorAll('.stats strong').forEach(function(s){var m=s.textContent.match(/^(\d+)(.*)$/);if(!m)return;var n=+m[1],t=m[2];var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var st=null;function f(ts){st=st||ts;var p=Math.min(1,(ts-st)/1100);s.textContent=Math.round(n*(1-Math.pow(1-p,3)))+t;if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);});o.observe(s);});
-// cases
-document.querySelectorAll('.case').forEach(function(c,i){var b=c.querySelector('.open-trace');if(!b)return;if(i===0)c.classList.add('open');function t(){c.classList.toggle('open');b.textContent=c.classList.contains('open')?'close trace ▾':'open trace ▸';}if(c.classList.contains('open'))b.textContent='close trace ▾';b.addEventListener('click',function(e){e.stopPropagation();t();});c.querySelector('.case-meta h3').addEventListener('click',t);});
+
 // graph
 var G=document.getElementById('graph'),cv=G.querySelector('canvas'),cx=cv.getContext('2d'),N=[].slice.call(G.querySelectorAll('.gnode')),W,H,D=devicePixelRatio||1;
-var E=[[0,1],[0,2],[0,3],[0,4],[1,3],[2,3],[4,1]],P=[];for(var i=0;i<56;i++)P.push({e:i%E.length,t:Math.random(),s:.0025+Math.random()*.004});
+var E=[[0,1],[1,2],[2,3],[3,4],[2,4],[3,1]],EC=[0,0,1,1,0,2],P=[];for(var i=0;i<56;i++)P.push({e:i%E.length,t:Math.random(),s:.0025+Math.random()*.004});
 function lay(){W=G.clientWidth;H=G.clientHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);N.forEach(function(n){n.style.left=n.dataset.x*W+'px';n.style.top=n.dataset.y*H+'px';});}
 function xy(i){return[N[i].dataset.x*W,N[i].dataset.y*H];}
-N.forEach(function(n){n.addEventListener('click',function(){var o=n.classList.contains('open');N.forEach(function(x){x.classList.remove('open')});if(!o)n.classList.add('open');G.classList.toggle('dim',!o);});});
+N.forEach(function(n){n.addEventListener('click',function(){var o=n.classList.contains('open');N.forEach(function(x){x.classList.remove('open')});if(!o)n.classList.add('open');});});
 function v(k){return getComputedStyle(root).getPropertyValue(k).trim();}
 function draw(){var r=G.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){cx.clearRect(0,0,W,H);var lx=mx-r.left,ly=my-r.top,ln=v('--wire'),a=v('--loop'),b=v('--ok'),c=v('--signal');
- cx.setLineDash([3,7]);cx.lineWidth=1.2;cx.strokeStyle=ln;E.forEach(function(e){var p=xy(e[0]),q=xy(e[1]);cx.beginPath();cx.moveTo(p[0],p[1]);cx.quadraticCurveTo((p[0]+q[0])/2+30,(p[1]+q[1])/2-30,q[0],q[1]);cx.stroke();});cx.setLineDash([]);
- P.forEach(function(p,i){p.t+=p.s;if(p.t>1)p.t=0;var e=E[p.e],s=xy(e[0]),q=xy(e[1]),qx=(s[0]+q[0])/2+30,qy=(s[1]+q[1])/2-30,u=1-p.t,x=u*u*s[0]+2*u*p.t*qx+p.t*p.t*q[0],y=u*u*s[1]+2*u*p.t*qy+p.t*p.t*q[1],dx=lx-x,dy=ly-y,d=Math.hypot(dx,dy);if(d<140){x+=dx*(1-d/140)*.4;y+=dy*(1-d/140)*.4;}
-  cx.fillStyle=e[1]===3?c:(i%2?a:b);cx.beginPath();cx.arc(x,y,2.4,0,7);cx.fill();});
+ cx.setLineDash([3,7]);cx.lineWidth=1.2;cx.strokeStyle=ln;E.forEach(function(e){var p=xy(e[0]),q=xy(e[1]);cx.beginPath();cx.moveTo(p[0],p[1]);cx.quadraticCurveTo((p[0]+q[0])/2+20,(p[1]+q[1])/2-20,q[0],q[1]);cx.stroke();});cx.setLineDash([]);
+ P.forEach(function(p,i){p.t+=p.s;if(p.t>1)p.t=0;var e=E[p.e],s=xy(e[0]),q=xy(e[1]),qx=(s[0]+q[0])/2+20,qy=(s[1]+q[1])/2-20,u=1-p.t,x=u*u*s[0]+2*u*p.t*qx+p.t*p.t*q[0],y=u*u*s[1]+2*u*p.t*qy+p.t*p.t*q[1],dx=lx-x,dy=ly-y,d=Math.hypot(dx,dy);if(d<140){x+=dx*(1-d/140)*.4;y+=dy*(1-d/140)*.4;}
+  cx.fillStyle=[b,c,a][EC[p.e]];cx.beginPath();cx.arc(x,y,2.4,0,7);cx.fill();});
  N.forEach(function(n){var x=n.dataset.x*W,y=n.dataset.y*H,d=Math.hypot(lx-x,ly-y),k=(d<200&&!n.classList.contains('open'))?(1-d/200)*10:0;n.style.transform='translate(calc(-50% + '+((lx-x)/(d||1)*k)+'px),calc(-50% + '+((ly-y)/(d||1)*k)+'px))';});}
  requestAnimationFrame(draw);}
 lay();addEventListener('resize',lay);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();else{W&&0;}
