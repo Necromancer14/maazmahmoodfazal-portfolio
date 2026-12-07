@@ -43,7 +43,7 @@ Client work sits behind security, so this is the code I can show.
 
 The frameworks did not change accuracy; they gave structure (durable human review, typed tools, traces, repeatable experiments) for about 18% more tokens in the agent loop. The data is synthetic and the AI samples are small.
 
-[Watch the 90-second demo](https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/invoice-desk-demo.mp4)
+[Watch the 90-second demo](https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/invoice-desk-v2-demo.mp4)
 
 **[feedback-agent](https://github.com/Necromancer14/feedback-agent)**: a help-desk agent that answers from a knowledge base, abstains when nothing fits, and learns from thumbs up, thumbs down and corrections. It has 19 tests and a cross-validated evaluation, and the README reports the result as it came out.
 
