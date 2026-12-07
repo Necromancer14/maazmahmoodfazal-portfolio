@@ -49,7 +49,7 @@
   font-display: swap;
 }
 
-:root{--bg:#f5f4ef;--surface:#fbfaf7;--ink:#11161c;--muted:#5b6670;--line:#dcdad2;--wire:#a7aea9;--signal:#b45309;--ok:#0f766e;--ok-dot:#0f766e;--loop:#4b5bd6;--chip:#ebe9e2;--glow:rgba(15,118,110,.10);--grid:rgba(17,22,28,.05);color-scheme:light}
+:root{--bg:#f2f3ef;--surface:#ffffff;--ink:#0d1318;--muted:#4b5661;--line:#d6d9d3;--wire:#9aa49f;--signal:#b45309;--ok:#0b7a6e;--ok-dot:#0b7a6e;--loop:#4353c9;--chip:#e7eae4;--glow:rgba(11,122,110,.13);--grid:rgba(13,19,24,.055);color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141a21;--surface:#1c242e;--ink:#eef2f5;--muted:#a3afba;--line:#2d3946;--wire:#51626f;--signal:#f2a541;--ok:#4fd1b5;--ok-dot:#4fd1b5;--loop:#8b9cff;--chip:#253040;--glow:rgba(79,209,181,.12);--grid:rgba(231,236,240,.05);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#141a21;--surface:#1c242e;--ink:#eef2f5;--muted:#a3afba;--line:#2d3946;--wire:#51626f;--signal:#f2a541;--ok:#4fd1b5;--ok-dot:#4fd1b5;--loop:#8b9cff;--chip:#253040;--glow:rgba(79,209,181,.12);--grid:rgba(231,236,240,.05);color-scheme:dark}
 
@@ -357,6 +357,38 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 .stats li{transition:transform .3s,border-color .3s}.stats li:hover{transform:translateY(-3px);border-color:var(--ok)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
 .timeline li.now::before{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 20%,transparent)}
+
+/* light polish */
+:root:not(.is-dark) .stats li,:root:not(.is-dark) .live,:root:not(.is-dark) .graphbox,:root:not(.is-dark) .result,:root:not(.is-dark) .more,:root:not(.is-dark) .gnode,:root:not(.is-dark) .shot video{box-shadow:0 1px 2px rgba(13,19,24,.05),0 10px 30px -12px rgba(13,19,24,.14)}
+:root:not(.is-dark) .bar{background:color-mix(in srgb,var(--bg) 80%,transparent)}
+:root:not(.is-dark) .name{color:#0b1015}
+/* buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s,color .25s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(160px circle at var(--bx,50%) var(--by,50%),color-mix(in srgb,var(--ok) 28%,transparent),transparent 70%);opacity:0;transition:opacity .25s}
+.btn:hover::before{opacity:1}
+.btn::after{content:"→";display:inline-block;margin-left:2px;transform:translateX(-4px);opacity:0;transition:transform .25s,opacity .25s}
+.btn:hover::after{transform:none;opacity:1}
+.btn:hover{border-color:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 14%,transparent)}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn .rip{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--ok) 45%,transparent);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+/* experience scroll timeline */
+.timeline{position:relative;border-left:0;padding-left:2px}
+.timeline::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
+.timeline::after{content:"";position:absolute;left:0;top:0;width:2px;height:var(--fill,0%);background:linear-gradient(var(--ok),var(--loop));box-shadow:0 0 12px var(--ok);transition:height .15s linear}
+.timeline>li{opacity:.35;transform:translateX(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.timeline>li.lit{opacity:1;transform:none}
+.timeline>li::before{transition:background .4s,border-color .4s,box-shadow .4s}
+.timeline>li.lit::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 20%,transparent)}
+.timeline>li h3{position:relative}
+.lvl{display:inline-block;margin-left:10px;font:600 .7rem/1 "JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:5px;background:var(--chip);color:var(--muted);vertical-align:middle}
+.timeline>li.lit .lvl{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.climb{display:flex;gap:6px;align-items:center;margin:0 0 28px;flex-wrap:wrap;font:600 .74rem/1 "JetBrains Mono",Consolas,monospace;color:var(--muted)}
+.climb span{padding:6px 9px;border:1px solid var(--line);border-radius:999px;transition:all .4s}
+.climb span.on{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.climb b{color:var(--wire);font-weight:400}
+
 @media (max-width:900px){.hero2{grid-template-columns:1fr}.graphbox{height:420px}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
@@ -613,10 +645,11 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
     <div class="wrap">
       <h2 class="sec-title">Experience</h2>
       <p class="sec-lede">Every role has been forward-deployed in practice: discovery with the people who run the process, then design, build, deployment and support. Joined HachiAi as an intern in 2020 and left as automation lead. Now at Oz, building agents on Azure.</p>
+      <div class="climb" id="climb"><span>intern</span><b>→</b><span>RPA developer</span><b>→</b><span>senior</span><b>→</b><span>automation lead</span><b>→</b><span>AI consultant</span></div>
       <ol class="timeline">
         <li class="now">
           <span class="when">Feb 2026 to present</span>
-          <h3>Consultant, AI Business Applications</h3>
+          <h3>Consultant, AI Business Applications<span class="lvl">level 05</span></h3>
           <p class="org">Oz. Insurance and healthcare, US client work.</p>
           <ul>
             <li>Designed and delivered the certificate of insurance agent on Azure.</li>
@@ -626,7 +659,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
         </li>
         <li>
           <span class="when">Nov 2023 to Feb 2026</span>
-          <h3>AI Automation Lead and RPA Solution Architect</h3>
+          <h3>AI Automation Lead and RPA Solution Architect<span class="lvl">level 04</span></h3>
           <p class="org">HachiAi, Canada</p>
           <ul>
             <li>Led a team of RPA developers and owned solution design from discovery to production.</li>
@@ -636,12 +669,12 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
         </li>
         <li>
           <span class="when">Nov 2022 to Nov 2023</span>
-          <h3>Senior RPA Developer</h3>
+          <h3>Senior RPA Developer<span class="lvl">level 03</span></h3>
           <p class="org">HachiAi, Canada</p>
         </li>
         <li>
           <span class="when">Nov 2020 to Nov 2022</span>
-          <h3>RPA Developer, joined as an intern</h3>
+          <h3>RPA Developer, joined as an intern<span class="lvl">level 01→02</span></h3>
           <p class="org">HachiAi, Canada</p>
         </li>
       </ol>
@@ -727,6 +760,19 @@ function draw(){var r=G.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight
   cx.fillStyle=[b,c,a][EC[p.e]];cx.beginPath();cx.arc(x,y,2.4,0,7);cx.fill();});
  N.forEach(function(n){var x=n.dataset.x*W,y=n.dataset.y*H,d=Math.hypot(lx-x,ly-y),k=(d<200&&!n.classList.contains('open'))?(1-d/200)*10:0;n.style.transform='translate(calc(-50% + '+((lx-x)/(d||1)*k)+'px),calc(-50% + '+((ly-y)/(d||1)*k)+'px))';});}
  requestAnimationFrame(draw);}
+
+// buttons: glow follow, magnet, ripple
+document.querySelectorAll('.btn').forEach(function(b){
+ b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;b.style.setProperty('--bx',x+'px');b.style.setProperty('--by',y+'px');b.style.transform='translate('+((x-r.width/2)*.12)+'px,'+((y-r.height/2)*.18)+'px)';});
+ b.addEventListener('pointerleave',function(){b.style.transform='';});
+ b.addEventListener('pointerdown',function(e){var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='rip';d.style.width=d.style.height=s+'px';d.style.left=(e.clientX-r.left-s/2)+'px';d.style.top=(e.clientY-r.top-s/2)+'px';b.appendChild(d);setTimeout(function(){d.remove()},650);});
+});
+// experience scroll
+var TL=document.querySelector('.timeline'),items=[].slice.call(TL.children),climb=[].slice.call(document.querySelectorAll('#climb span'));
+function onScroll(){var r=TL.getBoundingClientRect(),mid=innerHeight*.6,p=Math.max(0,Math.min(1,(mid-r.top)/r.height));TL.style.setProperty('--fill',(p*100)+'%');var lit=0;
+ items.forEach(function(li){var on=li.getBoundingClientRect().top<mid;li.classList.toggle('lit',on);if(on)lit++;});
+ var n=Math.ceil(p*5);climb.forEach(function(s,i){s.classList.toggle('on',i<n);});}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 lay();addEventListener('resize',lay);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();else{W&&0;}
 })();
 </script>
