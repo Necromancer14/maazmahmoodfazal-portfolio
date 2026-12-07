@@ -1,14 +1,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img alt="Maaz Mahmood Fazal, AI Automation Lead and RPA Solution Architect" src="assets/banner-light.svg" width="100%">
+  <img alt="Maaz Mahmood Fazal, AI Engineer and Forward Deployed Engineer" src="assets/banner-light.svg" width="100%">
 </picture>
 
-**[Portfolio site](https://necromancer14.github.io/maazmahmoodfazal-portfolio/)** | [LinkedIn](https://www.linkedin.com/in/maaz-mahmood-fazal) | [maaz.mahmood1999@gmail.com](mailto:maaz.mahmood1999@gmail.com) | Jeddah, Saudi Arabia
+**[Portfolio site](https://necromancer14.github.io/maazmahmoodfazal-portfolio/)** | [LinkedIn](https://www.linkedin.com/in/maaz-mahmood-fazal) | [maaz.mahmood1999@gmail.com](mailto:maaz.mahmood1999@gmail.com) | Riyadh, Saudi Arabia
 
-**AI Agents & Automation Architect.** I design and deliver LLM agents that do real operations work: certificates of insurance, telecom orders, SAP invoices and donation records. I keep a person in the loop where it matters and route what the agent can't handle. Over six years I have taken more than 100 business processes from manual to automated, starting with RPA on UiPath and now with agents on Azure.
+**AI Engineer · Forward Deployed Engineer.** I take operations problems from the first discovery workshop to AI systems running in production, and I stay to keep them running. For six years I have worked the way forward-deployed engineers do: mapping the real process with the people who run it, agreeing what done means, then designing, building, deploying and supporting the solution with my team. Today that means agents where the model reads and explains, code decides, and a person approves what matters.
 
-I'm looking for AI automation and solution architect roles in Saudi Arabia, the UAE and Europe. I hold a transferable iqama.
+I'm looking for AI Engineer and Forward Deployed Engineer roles in Saudi Arabia, the Gulf and Europe. I'm based in Riyadh and hold a transferable iqama.
 
 ## The agent I run in production
 
@@ -31,16 +31,17 @@ Runs on Azure Service Bus, Cosmos DB for the audit trail, Blob Storage for the P
 
 Client work sits behind security, so this is the code I can show.
 
-**[invoice-desk](https://github.com/Necromancer14/invoice-desk)** ([live demo](https://invoice-desk-ct8w.onrender.com)): a Saudi e-invoice intake desk. It reads English and Arabic invoices from text, PDFs and photos, checks them against rules that admins edit in the portal, approves clean ones and sends doubtful ones to a person. The model only extracts, and deterministic rules decide. Includes 14 rule types, a dry run with versioned rules, full Arabic with a right-to-left layout, any of six AI providers or a free built-in reader, an MCP server, and 162 tests. Python, FastAPI, React, TypeScript.
+**[Invoice Desk](https://github.com/Necromancer14/invoice-desk)** ([live demo](https://invoice-desk-ct8w.onrender.com)): a Saudi e-invoice review desk. It reads English and Arabic invoices from text, PDFs, photos and UBL XML and checks them against ZATCA e-invoicing fields, a vendor master and purchase orders. The model reads and explains, code decides, and a person approves. The review flow runs as a LangGraph graph with conditional routing and human review that pauses and survives a server restart; a LangChain copilot with read-only tools can only suggest; LangSmith traces every step. Includes 20 rule types as versioned data, full Arabic with a right-to-left layout, an MCP server, and 304 tests. Python, FastAPI, React, TypeScript.
 
-| Free reader, no AI model (synthetic invoices) | Right decision | Fields correct |
+| Synthetic test (LangSmith experiments) | Hand-built | LangChain + LangGraph |
 |---|---|---|
-| All (60) | 80% | 81% |
-| Text (40) | 90% | 92% |
-| PDF with a text layer (10) | 100% | 100% |
-| Photos (10) | 20% | 13% |
+| Rules only, right decision (92) | 85.9% | 85.9% |
+| AI extraction, right decision (20) | 100% | 100% |
+| Copilot matches answer key (10) | 9 of 10 | 9 of 10 |
+| Unsafe approvals | 0 | 0 |
+| Copilot tokens | baseline | about 18% more |
 
-No unsafe auto-approvals and no wrong rejections. What the reader cannot read goes to a person. With an AI model reading the invoices, it made the right decision on all 60.
+The frameworks did not change accuracy; they gave structure (durable human review, typed tools, traces, repeatable experiments) for about 18% more tokens in the agent loop. The data is synthetic and the AI samples are small.
 
 [Watch the 90-second demo](https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/invoice-desk-demo.mp4)
 
@@ -53,7 +54,7 @@ No unsafe auto-approvals and no wrong rejections. What the reader cannot read go
 
 ## Delivery at Oz
 
-Insurance and healthcare automation for a US client, with HIPAA-compliant handling of PHI. Feb 2026 to present.
+Insurance and healthcare automation for a US client, with HIPAA-aware handling of PHI. Feb 2026 to present.
 
 | Project | What it does | Result |
 |---|---|---|
@@ -61,7 +62,7 @@ Insurance and healthcare automation for a US client, with HIPAA-compliant handli
 | [Email Procedure Bot](projects/Email_Procedure_Bot/README.md) | Reads emails and creates structured tasks | 70% less triage effort, 60% fewer errors |
 | Auto ID Card Generation | Policy data to compliant insurance ID cards | 85% faster issuance |
 | Endorsements Bot | Vehicle add and remove, then ID cards downstream | 80% faster processing |
-| Health Plan Notice Bot | HIPAA-compliant notices from policy updates | 75% faster, 65% fewer compliance errors |
+| Health Plan Notice Bot | Notices from policy updates in HIPAA-aware workflows | 75% faster, 65% fewer compliance errors |
 | Alert on Variance Report | Flags expiring policies, creates follow-up tasks | 90% fewer missed follow-ups |
 | Release pipelines | Azure DevOps CI/CD and staged releases for every bot | 30% less deployment effort |
 
