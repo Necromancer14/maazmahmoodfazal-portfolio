@@ -12,7 +12,7 @@ I'm looking for AI Engineer and Forward Deployed Engineer roles in Saudi Arabia,
 
 ## The agent I run in production
 
-A certificate of insurance agent for a US insurance client, built at Oz on Azure AI Foundry. About **95%** of requests complete through the agent, and a person approves every certificate before it goes out. [Full write-up](projects/COI_Agent/README.md)
+A certificate of insurance agent for a US insurance client, built at Oz on Azure AI Foundry. It went from discovery to production in about 2.5 months. The automated scenarios cover about **95%** of requests, and a person approves every certificate before it goes out. [Full write-up](projects/COI_Agent/README.md)
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ Insurance and healthcare automation for a US client, with HIPAA-aware handling o
 
 | Project | What it does | Result |
 |---|---|---|
-| [Certificate of insurance agent](projects/COI_Agent/README.md) | LLM classification, API orchestration, human approval | 95% of requests through the agent |
+| [Certificate of insurance agent](projects/COI_Agent/README.md) | LLM classification, API orchestration, human approval | Automated scenarios cover 95% of requests |
 | [Email Procedure Bot](projects/Email_Procedure_Bot/README.md) | Reads emails and creates structured tasks | 70% less triage effort, 60% fewer errors |
 | Auto ID Card Generation | Policy data to compliant insurance ID cards | 85% faster issuance |
 | Endorsements Bot | Vehicle add and remove, then ID cards downstream | 80% faster processing |
