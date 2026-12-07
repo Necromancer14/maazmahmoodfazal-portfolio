@@ -8,7 +8,7 @@
 
 **AI Engineer · Forward Deployed Engineer.** I take operations problems from the first discovery workshop to AI systems running in production, and I stay to keep them running. For six years I have worked the way forward-deployed engineers do: mapping the real process with the people who run it, agreeing what done means, then designing, building, deploying and supporting the solution with my team. Today that means agents where the model reads and explains, code decides, and a person approves what matters.
 
-I'm looking for AI Engineer and Forward Deployed Engineer roles in Saudi Arabia, the Gulf and Europe. I'm based in Riyadh and hold a transferable iqama.
+I'm looking for AI Engineer and Forward Deployed Engineer roles in Saudi Arabia, the Gulf and Europe. I'm based in Riyadh, hold a transferable iqama, and can join on 15 days' notice. Over six years: 30+ projects and 100+ business processes automated.
 
 ## The agent I run in production
 
