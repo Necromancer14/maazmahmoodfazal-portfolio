@@ -84,7 +84,7 @@ Telecom, logistics, finance, eCommerce and nonprofit clients. Nov 2020 to Feb 20
 
 | Dates | Role | Company |
 |---|---|---|
-| Feb 2026 to present | AI Automation Consultant and RPA Solution Architect | Oz |
+| Feb 2026 to present | Consultant, AI Business Applications | Oz |
 | Nov 2023 to Feb 2026 | AI Automation Lead and RPA Solution Architect | HachiAi, Canada |
 | Nov 2022 to Nov 2023 | Senior RPA Developer | HachiAi, Canada |
 | Nov 2020 to Nov 2022 | RPA Developer, joined as an intern | HachiAi, Canada |
