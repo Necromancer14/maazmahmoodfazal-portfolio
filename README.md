@@ -31,7 +31,7 @@ Runs on Azure Service Bus, Cosmos DB for the audit trail, Blob Storage for the P
 
 Client work sits behind security, so this is the code I can show.
 
-**[Invoice Desk](https://github.com/Necromancer14/invoice-desk)** ([live demo](https://invoice-desk-ct8w.onrender.com)): a Saudi e-invoice review desk. It reads English and Arabic invoices from text, PDFs, photos and UBL XML and checks them against ZATCA e-invoicing fields, a vendor master and purchase orders. The model reads and explains, code decides, and a person approves. The review flow runs as a LangGraph graph with conditional routing and human review that pauses and survives a server restart; a LangChain copilot with read-only tools can only suggest; LangSmith traces every step. Includes 20 rule types as versioned data, full Arabic with a right-to-left layout, an MCP server, and 304 tests. Python, FastAPI, React, TypeScript.
+**[Invoice Desk](https://github.com/Necromancer14/invoice-desk)** ([demo video](https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/invoice-desk-v2-demo.mp4), [live demo](https://invoice-desk-ct8w.onrender.com) (free server, first load can take up to a minute)): a Saudi e-invoice review desk. It reads English and Arabic invoices from text, PDFs, photos and UBL XML and checks them against ZATCA e-invoicing fields, a vendor master and purchase orders. The model reads and explains, code decides, and a person approves. The review flow runs as a LangGraph graph with conditional routing and human review that pauses and survives a server restart; a LangChain copilot with read-only tools can only suggest; LangSmith traces every step. Includes 20 rule types as versioned data, full Arabic with a right-to-left layout, an MCP server, and 304 tests. Python, FastAPI, React, TypeScript.
 
 | Synthetic test (LangSmith experiments) | Hand-built | LangChain + LangGraph |
 |---|---|---|
@@ -92,7 +92,7 @@ Telecom, logistics, finance, eCommerce and nonprofit clients. Nov 2020 to Feb 20
 ## What I work with
 
 - **Agents and LLMs:** Azure AI Foundry, OpenAI and Gemini APIs, MCP tool calling, RAG and vector search, UiPath Agentic Automation
-- **Automation:** UiPath (REFramework, Orchestrator), Power Automate, Automation Anywhere, n8n, document processing
+- **Automation:** UiPath (REFramework, Orchestrator), Power Automate, n8n, document processing
 - **Azure and DevOps:** Azure DevOps CI/CD, Service Bus, Cosmos DB, Blob Storage, managed identities, GitHub Actions, Docker, Git
 - **Languages:** Python, SQL, VB.NET, PowerShell, REST APIs
 
@@ -104,4 +104,4 @@ Telecom, logistics, finance, eCommerce and nonprofit clients. Nov 2020 to Feb 20
 - Python for Automation
 - BS Software Engineering, Punjab University College of Information Technology, Lahore, 2016 to 2020
 
-Languages: English (fluent), Arabic (conversational), Urdu (native).
+Languages: English (fluent), Arabic (basic, learning), Urdu (native).

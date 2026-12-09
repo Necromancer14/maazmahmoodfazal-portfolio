@@ -382,8 +382,6 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 .timeline>li::before{transition:background .4s,border-color .4s,box-shadow .4s}
 .timeline>li.lit::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 20%,transparent)}
 .timeline>li h3{position:relative}
-.lvl{display:inline-block;margin-left:10px;font:600 .7rem/1 "JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:5px;background:var(--chip);color:var(--muted);vertical-align:middle}
-.timeline>li.lit .lvl{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .climb{display:flex;gap:6px;align-items:center;margin:0 0 28px;flex-wrap:wrap;font:600 .74rem/1 "JetBrains Mono",Consolas,monospace;color:var(--muted)}
 .climb span{padding:6px 9px;border:1px solid var(--line);border-radius:999px;transition:all .4s}
 .climb span.on{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
@@ -466,7 +464,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 <header class="bar">
   <div class="wrap">
     <a class="mono" href="#top" aria-label="Back to top">MMF</a>
-    <nav aria-label="Sections"><a href="#patterns">Patterns</a><a href="#work">Work</a><a href="#proof">Public code</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#proof">Public code</a><a href="#experience">Experience</a><a href="#patterns">Patterns</a><a href="#contact">Contact</a></nav>
     <button class="theme" type="button" aria-label="Switch to dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="theme-label">Dark</span></button>
   </div>
 </header>
@@ -547,8 +545,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 <g class="chip"><rect x="664" y="228" width="148" height="40" rx="20"/><text x="738" y="253" text-anchor="middle">Blob Storage</text></g>
 <g class="chip"><rect x="824" y="228" width="148" height="40" rx="20"/><text x="898" y="253" text-anchor="middle">Managed identity</text></g>
 </svg>
-      <svg class="flow flow-tall" viewBox="0 -4 360 532" role="img" aria-labelledby="ft-t">
-<title id="ft-t">How the certificate of insurance agent handles a request</title>
+      <template id="flow-tall-tpl"><svg class="flow flow-tall" viewBox="0 -4 360 532" aria-hidden="true" focusable="false">
 <path class="wire wire-main" d="M112.0,56 L112.0,86"/>
 <path class="wire wire-main" d="M112.0,142 L112.0,172"/>
 <path class="wire wire-main" d="M112.0,228 L112.0,258"/>
@@ -556,7 +553,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 <path class="wire wire-main" d="M112.0,400 L112.0,430"/>
 <path class="wire wire-warn" d="M210,114.0 L238,114.0"/>
 <path class="wire wire-loop" d="M210,372.0 C306,372.0 306,200.0 210,200.0"/>
-<text class="w-label" x="254" y="290.0" text-anchor="middle">Retry</text>
+<text class="w-label" x="244" y="282.0" text-anchor="middle"><tspan x="244">Retry with</tspan><tspan x="244" dy="15">changes</tspan></text>
 <circle r="6" class="dot ok" opacity="0"><animateMotion dur="8s" begin="0s" repeatCount="indefinite" path="M112.0,28.0 L112.0,458.0"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.04;0.94;1" dur="8s" begin="0s" repeatCount="indefinite"/></circle>
 <circle r="6" class="dot warn" opacity="0"><animateMotion dur="8s" begin="-2.4s" repeatCount="indefinite" path="M112.0,28.0 L112.0,114.0 L300,114.0"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.04;0.94;1" dur="8s" begin="-2.4s" repeatCount="indefinite"/></circle>
 <circle r="6" class="dot loop" opacity="0"><animateMotion dur="11s" begin="-5s" repeatCount="indefinite" path="M112.0,28.0 L112.0,372.0 L210,372.0 C306,372.0 306,200.0 210,200.0 L112.0,200.0 L112.0,458.0"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.04;0.94;1" dur="11s" begin="-5s" repeatCount="indefinite"/></circle>
@@ -567,24 +564,13 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 <g class="node"><rect x="14" y="344" width="196" height="56" rx="10"/><text x="28" y="368.0" class="n-title">Servicer reviews</text><text x="28" y="387.0" class="n-sub">Approve, reject, retry</text></g><rect class="hl" x="14" y="344" width="196" height="56" rx="10" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.723;0.735;0.865;0.877;1.000" dur="8s" begin="0s" repeatCount="indefinite"/></rect>
 <g class="node node-end"><rect x="14" y="430" width="196" height="56" rx="10"/><text x="28" y="454.0" class="n-title">Emailed and filed</text><text x="28" y="473.0" class="n-sub">Audit trail kept</text></g><rect class="hl" x="14" y="430" width="196" height="56" rx="10" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.000;0.923;0.935;1.000;1.000;1.000" dur="8s" begin="0s" repeatCount="indefinite"/></rect>
 <g class="node node-warn"><rect x="238" y="86" width="112" height="56" rx="10"/><text x="250" y="110" class="n-title">Manual</text><text x="250" y="129" class="n-sub">About 5%</text></g>
-</svg>
+</svg></template>
+
       <figcaption class="live-note">Certificate of insurance requests for a US insurance client. The scenarios the agent handles cover about 95% of requests, and a person still approves every certificate before it goes out.</figcaption>
     </figure>
   </div>
+<script>(function(){var t=document.getElementById("flow-tall-tpl");if(t)t.parentNode.insertBefore(t.content.cloneNode(true),t);})();</script>
 
-  <section id="patterns">
-    <div class="wrap">
-      <h2 class="sec-title">Patterns I build with</h2>
-      <p class="sec-lede">Ten patterns for building AI systems: the practices I follow in each, where I have applied them, and what I would add at larger scale.</p>
-      <div class="pt-tabs" role="tablist" aria-label="AI system patterns"><button class="pt-tab" role="tab" type="button" data-i="0" aria-selected="true">Document AI</button><button class="pt-tab" role="tab" type="button" data-i="1" aria-selected="false">RAG assistant</button><button class="pt-tab" role="tab" type="button" data-i="2" aria-selected="false">Tool-calling agent</button><button class="pt-tab" role="tab" type="button" data-i="3" aria-selected="false">RPA + LLM</button><button class="pt-tab" role="tab" type="button" data-i="4" aria-selected="false">Evaluation</button><button class="pt-tab" role="tab" type="button" data-i="5" aria-selected="false">Model or code?</button><button class="pt-tab" role="tab" type="button" data-i="6" aria-selected="false">Cost and latency</button><button class="pt-tab" role="tab" type="button" data-i="7" aria-selected="false">Model selection</button><button class="pt-tab" role="tab" type="button" data-i="8" aria-selected="false">Agent harness</button><button class="pt-tab" role="tab" type="button" data-i="9" aria-selected="false">Guardrails</button></div>
-      <div class="pt-grid">
-        <div class="graphbox pt-graph" id="pgraph" aria-hidden="true"><canvas></canvas><div class="gnode" data-x=".26" data-y=".26"><i class="gi">1</i><b></b><small></small></div><div class="gnode" data-x=".74" data-y=".26"><i class="gi">2</i><b></b><small></small></div><div class="gnode" data-x=".74" data-y=".56"><i class="gi">3</i><b></b><small></small></div><div class="gnode human" data-x=".26" data-y=".56"><i class="gi">4</i><b></b><small></small></div><div class="gnode done" data-x=".26" data-y=".84"><i class="gi">5</i><b></b><small></small></div>
-          <ul class="glegend mono"><li><i style="background:var(--ok)"></i>main path</li><li><i style="background:var(--signal)"></i>person or exception</li><li><i style="background:var(--loop)"></i>loops back</li></ul>
-        </div>
-        <div class="pt-info" id="pinfo" aria-live="polite"><p class="runline mono" id="pt-k"></p><h3 id="pt-title"></h3><p class="pt-use" id="pt-u"></p><h4>Practices I follow</h4><ol id="pt-prac"></ol><h4 class="pt-scale">At larger scale, I would add</h4><ul id="pt-scale"></ul><p class="pt-applied"><span class="mono">applied in</span><span id="pt-a"></span></p></div>
-      </div>
-    </div>
-  </section>
   <section id="work">
     <div class="wrap">
       <h2 class="sec-title">Selected work</h2>
@@ -630,14 +616,15 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
           <p>Public code and live demo. Python, FastAPI, React, LangGraph, LangChain, LangSmith.</p>
           <div class="result"><strong>0</strong><span>unsafe approvals on 92 synthetic test invoices, in both versions</span></div>
           <div class="case-links">
-            <a class="btn btn-primary" href="https://invoice-desk-ct8w.onrender.com">Try the live demo</a>
+            <a class="btn btn-primary" href="#id-demo">Watch the demo</a>
+            <a class="btn" href="https://invoice-desk-ct8w.onrender.com">Try the live demo</a>
             <a class="btn" href="https://github.com/Necromancer14/invoice-desk">Read the code</a>
           </div>
-          <p class="fine">The demo runs on a free server, so the first load can take about a minute. All data in it is made up.</p>
+          <p class="fine">Live demo (free server, first load can take up to a minute). All data in it is made up.</p>
         <p class="trace-h mono">trace</p><div class="trace mono" aria-hidden="true"><div class="tb "><span>langchain.read</span><i style="--o:0%;--w:20%"></i></div><div class="tb "><span>rules.check ×20</span><i style="--o:20%;--w:25%"></i></div><div class="tb "><span>graph.route</span><i style="--o:45%;--w:12%"></i></div><div class="tb h"><span>interrupt()</span><i style="--o:57%;--w:28%"></i></div><div class="tb ok"><span>langsmith.trace</span><i style="--o:0%;--w:100%"></i></div></div></div>
         <div class="case-body"><div class="case-inner">
           <p>A Saudi e-invoice review desk. Supplier invoices arrive as text, PDF, phone photo or UBL XML, in English, Arabic or both. The model reads the fields, code checks them against ZATCA e-invoicing fields, my vendor master and purchase orders, and a person approves anything risky. Every decision, human or automatic, is logged.</p>
-          <figure class="shot">
+          <figure id="id-demo" class="shot">
             <video controls muted playsinline preload="none" width="1280" height="720" poster="assets/invoice-desk-v2-poster.jpg" aria-label="Invoice Desk demo video">
               <source src="assets/invoice-desk-v2-demo.mp4" type="video/mp4">
               <a href="assets/invoice-desk-v2-demo.mp4">Download the demo video</a>
@@ -661,7 +648,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
               <tr><td>Rules only, right decision (92)</td><td>85.9%</td><td>85.9%</td></tr>
               <tr><td>AI extraction, right decision (20)</td><td>100%</td><td>100%</td></tr>
               <tr><td>Copilot matches answer key (10)</td><td>9 of 10</td><td>9 of 10</td></tr>
-              <tr><td>Unsafe approvals</td><td>0</td><td>0</td></tr>
+              <tr><td>Unsafe approvals (on 92 synthetic test invoices)</td><td>0</td><td>0</td></tr>
               <tr><td>Copilot tokens</td><td>baseline</td><td>about 18% more</td></tr>
             </tbody>
           </table>
@@ -734,7 +721,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
       <ol class="timeline">
         <li class="now">
           <span class="when">Feb 2026 to present</span>
-          <h3>Consultant, AI Business Applications<span class="lvl">level 05</span></h3>
+          <h3>Consultant, AI Business Applications</h3>
           <p class="org">Oz. Insurance and healthcare, US client work.</p>
           <ul>
             <li>Designed and delivered the certificate of insurance agent on Azure.</li>
@@ -744,7 +731,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
         </li>
         <li>
           <span class="when">Nov 2023 to Feb 2026</span>
-          <h3>AI Automation Lead and RPA Solution Architect<span class="lvl">level 04</span></h3>
+          <h3>AI Automation Lead and RPA Solution Architect</h3>
           <p class="org">HachiAi, Canada</p>
           <ul>
             <li>Led a team of RPA developers and owned solution design from discovery to production.</li>
@@ -754,15 +741,28 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
         </li>
         <li>
           <span class="when">Nov 2022 to Nov 2023</span>
-          <h3>Senior RPA Developer<span class="lvl">level 03</span></h3>
+          <h3>Senior RPA Developer</h3>
           <p class="org">HachiAi, Canada</p>
         </li>
         <li>
           <span class="when">Nov 2020 to Nov 2022</span>
-          <h3>RPA Developer, joined as an intern<span class="lvl">level 01→02</span></h3>
+          <h3>RPA Developer (joined as an intern)</h3>
           <p class="org">HachiAi, Canada</p>
         </li>
       </ol>
+    </div>
+  </section>
+  <section id="patterns">
+    <div class="wrap">
+      <h2 class="sec-title">Patterns I build with</h2>
+      <p class="sec-lede">Ten patterns for building AI systems: the practices I follow in each, where I have applied them, and what I would add at larger scale.</p>
+      <div class="pt-tabs" role="tablist" aria-label="AI system patterns"><button class="pt-tab" role="tab" type="button" data-i="0" aria-selected="true">Document AI</button><button class="pt-tab" role="tab" type="button" data-i="1" aria-selected="false">RAG assistant</button><button class="pt-tab" role="tab" type="button" data-i="2" aria-selected="false">Tool-calling agent</button><button class="pt-tab" role="tab" type="button" data-i="3" aria-selected="false">RPA + LLM</button><button class="pt-tab" role="tab" type="button" data-i="4" aria-selected="false">Evaluation</button><button class="pt-tab" role="tab" type="button" data-i="5" aria-selected="false">Model or code?</button><button class="pt-tab" role="tab" type="button" data-i="6" aria-selected="false">Cost and latency</button><button class="pt-tab" role="tab" type="button" data-i="7" aria-selected="false">Model selection</button><button class="pt-tab" role="tab" type="button" data-i="8" aria-selected="false">Agent harness</button><button class="pt-tab" role="tab" type="button" data-i="9" aria-selected="false">Guardrails</button></div>
+      <div class="pt-grid">
+        <div class="graphbox pt-graph" id="pgraph" aria-hidden="true"><canvas></canvas><div class="gnode" data-x=".26" data-y=".26"><i class="gi">1</i><b></b><small></small></div><div class="gnode" data-x=".74" data-y=".26"><i class="gi">2</i><b></b><small></small></div><div class="gnode" data-x=".74" data-y=".56"><i class="gi">3</i><b></b><small></small></div><div class="gnode human" data-x=".26" data-y=".56"><i class="gi">4</i><b></b><small></small></div><div class="gnode done" data-x=".26" data-y=".84"><i class="gi">5</i><b></b><small></small></div>
+          <ul class="glegend mono"><li><i style="background:var(--ok)"></i>main path</li><li><i style="background:var(--signal)"></i>person or exception</li><li><i style="background:var(--loop)"></i>loops back</li></ul>
+        </div>
+        <div class="pt-info" id="pinfo" aria-live="polite"><p class="runline mono" id="pt-k"></p><h3 id="pt-title"></h3><p class="pt-use" id="pt-u"></p><h4>Practices I follow</h4><ol id="pt-prac"></ol><h4 class="pt-scale">At larger scale, I would add</h4><ul id="pt-scale"></ul><p class="pt-applied"><span class="mono">applied in</span><span id="pt-a"></span></p></div>
+      </div>
     </div>
   </section>
   <section id="skills">
@@ -771,14 +771,14 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
       <p class="sec-lede">Agents and LLMs for judgement, RPA for the systems that have no API, and pipelines so all of it ships safely.</p>
       <div class="skills">
         <div><h3>Agents and LLMs</h3><ul><li>LangGraph, LangChain, LangSmith</li><li>Azure AI Foundry</li><li>OpenAI and Gemini APIs</li><li>MCP tool calling</li><li>RAG and vector search</li><li>UiPath Agentic Automation</li></ul></div>
-        <div><h3>Automation</h3><ul><li>UiPath, REFramework, Orchestrator</li><li>Power Automate</li><li>Automation Anywhere</li><li>n8n</li><li>Document processing</li></ul></div>
+        <div><h3>Automation</h3><ul><li>UiPath, REFramework, Orchestrator</li><li>Power Automate</li><li>n8n</li><li>Document processing</li></ul></div>
         <div><h3>Azure and DevOps</h3><ul><li>Azure DevOps CI/CD</li><li>Service Bus, Cosmos DB, Blob</li><li>Managed identities</li><li>GitHub Actions, Docker, Git</li></ul></div>
         <div><h3>Languages</h3><ul><li>Python, FastAPI</li><li>SQL</li><li>VB.NET</li><li>PowerShell</li><li>REST APIs</li></ul></div>
       </div>
       <div class="creds">
         <div><h3>Certifications</h3><ul><li>UiPath Automation Developer Associate</li><li>Microsoft Power Automate RPA Developer</li><li>Advanced REFramework Implementation</li><li>Python for Automation</li></ul></div>
         <div><h3>Education</h3><ul><li>BS Software Engineering</li><li>Punjab University College of Information Technology, Lahore</li><li>2016 to 2020, attested by HEC and MOFA</li></ul></div>
-        <div><h3>Languages spoken</h3><ul><li>English, fluent</li><li>Arabic, conversational</li><li>Urdu, native</li></ul></div>
+        <div><h3>Languages spoken</h3><ul><li>English (fluent)</li><li>Arabic (basic, learning)</li><li>Urdu (native)</li></ul></div>
       </div>
     </div>
   </section>
