@@ -216,6 +216,9 @@ table.eval th { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
 .shot { margin: 6px 0 18px; }
 .shot img, .shot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b3b2c; border-radius: 12px; border: 1px solid var(--line); }
 .shot figcaption { margin-top: 8px; font-size: 0.88rem; color: var(--muted); }
+.shot.diag img { aspect-ratio: auto; background: #fff; }
+.principle { margin: 10px 0 14px; padding: 10px 14px; border-left: 3px solid var(--ok); background: color-mix(in srgb, var(--ok) 9%, transparent); border-radius: 0 8px 8px 0; font-weight: 600; color: var(--ink); }
+.tryit { margin-top: 14px; font-size: 0.92rem; line-height: 1.5; color: var(--ink); }
 
 /* delivery list */
 .group-title { margin: 40px 0 4px; font-size: 1.1rem; font-weight: 700; font-stretch: 112%; }
@@ -613,17 +616,19 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
       <article class="case" id="proof">
         <div class="case-meta">
           <h3>Invoice Desk</h3>
-          <p>Public code and live demo. Python, FastAPI, React, LangGraph, LangChain, LangSmith.</p>
-          <div class="result"><strong>0</strong><span>unsafe approvals on 92 synthetic test invoices, in both versions</span></div>
+          <p>A Saudi e-invoice review desk. Live demo and public code. Python, FastAPI, React, LangGraph, LangChain, LangSmith.</p>
+          <p class="principle">The model reads and explains. Code decides. A person approves.</p>
+          <div class="result"><strong>0</strong><span>unsafe approvals on 92 synthetic test invoices</span></div>
           <div class="case-links">
             <a class="btn btn-primary" href="#id-demo">Watch the demo</a>
             <a class="btn" href="https://invoice-desk-ct8w.onrender.com">Try the live demo</a>
             <a class="btn" href="https://github.com/Necromancer14/invoice-desk">Read the code</a>
           </div>
-          <p class="fine">Live demo (free server, first load can take up to a minute). All data in it is made up.</p>
+          <p class="tryit"><strong>Try it:</strong> sign in as demo-admin, open the review queue, open the Hejaz Catering invoice, click "Show on invoice" on the QR check, then Approve.</p>
+          <p class="fine">Free hosting: the demo takes about 20 seconds to wake up, then loads instantly. All data in it is made up.</p>
         <p class="trace-h mono">trace</p><div class="trace mono" aria-hidden="true"><div class="tb "><span>langchain.read</span><i style="--o:0%;--w:20%"></i></div><div class="tb "><span>rules.check ×20</span><i style="--o:20%;--w:25%"></i></div><div class="tb "><span>graph.route</span><i style="--o:45%;--w:12%"></i></div><div class="tb h"><span>interrupt()</span><i style="--o:57%;--w:28%"></i></div><div class="tb ok"><span>langsmith.trace</span><i style="--o:0%;--w:100%"></i></div></div></div>
         <div class="case-body"><div class="case-inner">
-          <p>A Saudi e-invoice review desk. Supplier invoices arrive as text, PDF, phone photo or UBL XML, in English, Arabic or both. The model reads the fields, code checks them against ZATCA e-invoicing fields, my vendor master and purchase orders, and a person approves anything risky. Every decision, human or automatic, is logged.</p>
+          <p>A Saudi e-invoice review desk. Supplier invoices arrive as text, PDF, phone photo or UBL XML, in English, Arabic or both. The model reads the fields and explains problems. Code checks them against ZATCA e-invoicing fields, the vendor master and purchase orders. A person approves anything risky, and every decision, human or automatic, is logged.</p>
           <figure id="id-demo" class="shot">
             <video controls muted playsinline preload="none" width="1280" height="720" poster="assets/invoice-desk-v2-poster.jpg" aria-label="Invoice Desk demo video">
               <source src="assets/invoice-desk-v2-demo.mp4" type="video/mp4">
@@ -631,15 +636,25 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
             </video>
             <figcaption>A 90-second walkthrough of the desk. No sound.</figcaption>
           </figure>
+          <h4>How a review runs</h4>
+          <p>The live demo runs the LangGraph engine end to end, and Settings shows "Engine: LangGraph". Clean invoices are approved automatically and invalid ones are rejected. An invoice that needs review pauses at an interrupt, and the run is saved to a checkpoint. When a reviewer clicks Approve, the run resumes from that checkpoint, so a review in progress survives a server restart.</p>
+          <figure class="shot diag"><a href="https://github.com/Necromancer14/invoice-desk/blob/main/docs/diagrams/invoice-flow.png"><img src="assets/id-invoice-flow.webp" width="1600" height="1150" loading="lazy" alt="Invoice flow: intake, extraction, rule checks, then auto-approve, auto-reject, or pause for human review and resume from a checkpoint"></a><figcaption>How an invoice moves through the desk. <a href="https://github.com/Necromancer14/invoice-desk/tree/main/docs/diagrams">Interactive version in the repo</a>.</figcaption></figure>
+          <h4>The review screen</h4>
+          <ul class="steps">
+            <li><strong>Verdict first.</strong> The screen opens with the decision and the checks behind it.</li>
+            <li><strong>Evidence on the invoice.</strong> "Show on invoice" marks the problem on the original document. For a QR mismatch it boxes the QR code and the printed total.</li>
+            <li><strong>English and Arabic.</strong> The whole interface is translated, with a right-to-left layout. CI fails if any screen is missing its Arabic.</li>
+            <li><strong>Fast to use.</strong> Keyboard shortcuts, a Ctrl+K command bar, light and emerald dark themes, and a mobile layout.</li>
+          </ul>
           <h4>Design decisions</h4>
           <ul class="steps">
-            <li><strong>The model proposes, the rules decide.</strong> The model only extracts fields. Approval comes from deterministic checks, so a wrong or manipulated extraction is caught by arithmetic and format rules. One test invoice hides an instruction aimed at the model.</li>
-            <li><strong>A graph, not a script.</strong> The review flow runs as a LangGraph graph. Clean invoices auto-approve, invalid ones auto-reject, risky ones go to a review copilot and unreadable ones go straight to a person. Human review pauses the run with an interrupt, and a checkpointer saves it so it survives a server restart.</li>
-            <li><strong>The copilot suggests, it never decides.</strong> Built on LangChain tools that are read-only. It can suggest approve, reject or hold, and a guard written in code drops any reason that no failed check supports.</li>
-            <li><strong>Rules are data.</strong> 20 rule types, including Saudi VAT number format, 15% VAT, line totals and QR code agreement, live in the database. Admins edit them in the portal, a dry run shows how many past decisions would change, and every change is a version that can be restored.</li>
-            <li><strong>Free by default, any model by choice.</strong> A built-in reader works with no key. For photos and unusual layouts you can plug in Gemini, Groq, OpenRouter, Ollama, Claude or OpenAI through one interface.</li>
-            <li><strong>Arabic is first class.</strong> The whole portal is translated with a right-to-left layout, and CI fails if any screen is missing its Arabic.</li>
+            <li><strong>The model reads, code decides.</strong> Six optional AI providers can read invoices: Gemini, Groq, OpenRouter, Ollama, Claude and OpenAI, all behind one interface. A built-in reader works with no key. Every decision comes from deterministic checks, so a wrong or manipulated extraction is caught by arithmetic and format rules. One test invoice hides an instruction aimed at the model.</li>
+            <li><strong>The copilot can only suggest.</strong> It is built on read-only LangChain tools. It can suggest approve, reject or hold, and a guard written in code drops any reason that no failed check supports.</li>
+            <li><strong>Rules are data.</strong> 20 rule types, including Saudi VAT number format, 15% VAT, line totals and QR code agreement, are stored in the database. Admins edit them in the portal, a dry run shows how many past decisions would change, and every change is a version that can be restored.</li>
+            <li><strong>Built to be checked.</strong> 793 automated tests run in CI on every change. The repo has four architecture diagrams: architecture, invoice flow, data model and copilot sequence.</li>
           </ul>
+          <h4>Architecture</h4>
+          <figure class="shot diag"><a href="https://github.com/Necromancer14/invoice-desk/blob/main/docs/diagrams/architecture.png"><img src="assets/id-architecture.webp" width="1600" height="1117" loading="lazy" alt="Invoice Desk system architecture"></a><figcaption>System architecture. <a href="https://github.com/Necromancer14/invoice-desk/tree/main/docs/diagrams">The data model, the copilot sequence and interactive versions of all four diagrams are in the repo</a>.</figcaption></figure>
           <h4>Measured results</h4>
           <p>I compared my hand-built version with the LangChain and LangGraph version as LangSmith experiments, using code evaluators against a 92-invoice answer key. The data is synthetic and the AI samples are small.</p>
           <table class="eval">
@@ -654,7 +669,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
           </table>
           <p>The frameworks did not change accuracy. What they gave me was structure: human review that survives a restart, typed tool calls, traces of every model call and graph step, and experiments I can rerun. The experiments also caught a gap that should not have existed: my own trace redactor was hiding rule names from the evaluation. I narrowed it, extended the parity test, and the versions matched again.</p>
           <ul class="stack" aria-label="Technology">
-            <li>Python</li><li>LangGraph</li><li>LangChain</li><li>LangSmith</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>MCP server</li><li>Docker</li><li>GitHub Actions</li><li>304 tests</li>
+            <li>Python</li><li>LangGraph</li><li>LangChain</li><li>LangSmith</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>MCP server</li><li>Docker</li><li>GitHub Actions</li><li>793 tests</li>
           </ul>
         </div></div>
       </article>

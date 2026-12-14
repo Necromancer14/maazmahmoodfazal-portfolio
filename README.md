@@ -31,14 +31,14 @@ Runs on Azure Service Bus, Cosmos DB for the audit trail, Blob Storage for the P
 
 Client work sits behind security, so this is the code I can show.
 
-**[Invoice Desk](https://github.com/Necromancer14/invoice-desk)** ([demo video](https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/invoice-desk-v2-demo.mp4), [live demo](https://invoice-desk-ct8w.onrender.com) (free server, first load can take up to a minute)): a Saudi e-invoice review desk. It reads English and Arabic invoices from text, PDFs, photos and UBL XML and checks them against ZATCA e-invoicing fields, a vendor master and purchase orders. The model reads and explains, code decides, and a person approves. The review flow runs as a LangGraph graph with conditional routing and human review that pauses and survives a server restart; a LangChain copilot with read-only tools can only suggest; LangSmith traces every step. Includes 20 rule types as versioned data, full Arabic with a right-to-left layout, an MCP server, and 304 tests. Python, FastAPI, React, TypeScript.
+**[Invoice Desk](https://github.com/Necromancer14/invoice-desk)** ([demo video](https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/invoice-desk-v2-demo.mp4), [live demo](https://invoice-desk-ct8w.onrender.com) (free hosting: about 20 seconds to wake up, then loads instantly)): a Saudi e-invoice review desk. It reads English and Arabic invoices from text, PDFs, photos and UBL XML and checks them against ZATCA e-invoicing fields, a vendor master and purchase orders. The model reads and explains. Code decides. A person approves. The live demo runs the LangGraph engine end to end: an invoice that needs review pauses at an interrupt, and Approve resumes it from a saved checkpoint. The review screen is verdict first, in English and Arabic, and marks the evidence on the original invoice. Six optional AI providers can read invoices; a LangChain copilot with read-only tools can only suggest; LangSmith traces every step. Includes 20 rule types as versioned data, full Arabic with a right-to-left layout, an MCP server, 793 tests in CI and four architecture diagrams. Python, FastAPI, React, TypeScript.
 
 | Synthetic test (LangSmith experiments) | Hand-built | LangChain + LangGraph |
 |---|---|---|
 | Rules only, right decision (92) | 85.9% | 85.9% |
 | AI extraction, right decision (20) | 100% | 100% |
 | Copilot matches answer key (10) | 9 of 10 | 9 of 10 |
-| Unsafe approvals | 0 | 0 |
+| Unsafe approvals (92) | 0 | 0 |
 | Copilot tokens | baseline | about 18% more |
 
 The frameworks did not change accuracy; they gave structure (durable human review, typed tools, traces, repeatable experiments) for about 18% more tokens in the agent loop. The data is synthetic and the AI samples are small.
