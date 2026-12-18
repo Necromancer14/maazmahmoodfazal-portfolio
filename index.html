@@ -282,6 +282,11 @@ table.eval th { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
 
 /* contact */
 .contact { padding-bottom: 72px; }
+.beyond-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.beyond-grid > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.beyond-grid h3 { margin: 0 0 8px; font-size: 1.02rem; }
+.beyond-grid p { margin: 0; color: var(--muted); }
+@media (max-width: 800px) { .beyond-grid { grid-template-columns: minmax(0, 1fr); } }
 .mail {
   display: inline-block; margin-top: 8px;
   font-size: clamp(1.3rem, 4.2vw, 2.6rem); font-weight: 750; font-stretch: 110%; letter-spacing: -0.01em;
@@ -817,6 +822,17 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
         <div><h3>Certifications</h3><ul><li>UiPath Automation Developer Associate</li><li>Microsoft Power Automate RPA Developer</li><li>Advanced REFramework Implementation</li><li>Python for Automation</li></ul></div>
         <div><h3>Education</h3><ul><li>BS Software Engineering</li><li>Punjab University College of Information Technology, Lahore</li><li>2016 to 2020, attested by HEC and MOFA</li></ul></div>
         <div><h3>Languages spoken</h3><ul><li>English (fluent)</li><li>Arabic (basic, learning)</li><li>Urdu (native)</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section id="beyond">
+    <div class="wrap">
+      <h2 class="sec-title">Beyond work</h2>
+      <p class="sec-lede">A few things that are not on the CV.</p>
+      <div class="beyond-grid">
+        <div><h3>Why Saudi Arabia</h3><p>I moved here for Vision 2030. I had already been working as an AI engineer and forward deployed engineer for some years, and Saudi Arabia has a clear national roadmap. I want to be part of building it.</p></div>
+        <div><h3>Football</h3><p>I have played football since I was a child. These days it is futsal on weekends.</p></div>
+        <div><h3>Arabic</h3><p>I am learning spoken Arabic so I can get to know the people here properly. I am still at a basic level.</p></div>
       </div>
     </div>
   </section>
