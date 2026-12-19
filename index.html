@@ -662,7 +662,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
       <article class="case" id="proof">
         <div class="case-meta">
           <h3>Invoice Desk</h3>
-          <p>A Saudi e-invoice review desk. Live demo and public code. Python, FastAPI, React, LangGraph, LangChain, LangSmith.</p>
+          <p>A Saudi e-invoice review desk with cited answers over the ZATCA guidelines, in English and Arabic. Live demo and public code. Python, FastAPI, React, LangGraph, LangChain, LangSmith.</p>
           <p class="principle">The model reads and explains. Code decides. A person approves.</p>
           <div class="result"><strong>0</strong><span>unsafe approvals on 92 synthetic test invoices</span></div>
           <div class="case-links">
@@ -697,8 +697,13 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
             <li><strong>The model reads, code decides.</strong> Six optional AI providers can read invoices: Gemini, Groq, OpenRouter, Ollama, Claude and OpenAI, all behind one interface. A built-in reader works with no key. Every decision comes from deterministic checks, so a wrong or manipulated extraction is caught by arithmetic and format rules. One test invoice hides an instruction aimed at the model.</li>
             <li><strong>The copilot can only suggest.</strong> It is built on read-only LangChain tools. It can suggest approve, reject or hold, and a guard written in code drops any reason that no failed check supports.</li>
             <li><strong>Rules are data.</strong> 20 rule types, including Saudi VAT number format, 15% VAT, line totals and QR code agreement, are stored in the database. Admins edit them in the portal, a dry run shows how many past decisions would change, and every change is a version that can be restored.</li>
-            <li><strong>Built to be checked.</strong> 793 automated tests run in CI on every change. The repo has four architecture diagrams: architecture, invoice flow, data model and copilot sequence.</li>
+            <li><strong>Built to be checked.</strong> 1,056 automated tests run in CI on every change. The repo has four architecture diagrams: architecture, invoice flow, data model and copilot sequence.</li>
           </ul>
+          <h4>Ask the rules</h4>
+          <p>Ask a question about the ZATCA e-invoicing guidelines in English or Arabic. The desk returns the passage from the official guideline with the document name, the page and a link, or it says "nothing relevant found". By default it only quotes the passages. If you add your own API key, it can also write a short answer, and code checks that every citation in it points to a real passage. The review copilot and the MCP server use the same search, and what it returns can only support a suggestion. A person still decides.</p>
+          <p><strong>How it works.</strong> Keyword search (BM25) and multilingual embeddings, merged with reciprocal rank fusion. Arabic text is normalised first, and a tuned refusal gate decides when to say "nothing relevant found". The live demo runs keyword search only, because the free host does not have the memory for the embeddings.</p>
+          <p><strong>Result.</strong> On a 45-question set checked against the source pages, hybrid search found the right page for 32 of 35 answerable questions (keyword search alone: 29). It refused 6 of the 10 questions the documents cannot answer, and refused none of the 35 answerable ones. Hybrid figures are from a local run with the embedding model. Measured on this question set only.</p>
+          <p><strong>Try it.</strong> Sign in as demo-admin, open Rules, and ask "Within how many hours must a simplified tax invoice be reported to ZATCA?" or "<span lang="ar" dir="rtl">ما هي الفاتورة الضريبية المبسطة؟</span>".</p>
           <h4>Architecture</h4>
           <figure class="shot diag"><a href="https://github.com/Necromancer14/invoice-desk/blob/main/docs/diagrams/architecture.png"><img src="assets/id-architecture.webp" width="1600" height="1117" loading="lazy" alt="Invoice Desk system architecture"></a><figcaption>System architecture. <a href="https://github.com/Necromancer14/invoice-desk/tree/main/docs/diagrams">The data model, the copilot sequence and interactive versions of all four diagrams are in the repo</a>.</figcaption></figure>
           <h4>Measured results</h4>
@@ -715,7 +720,7 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
           </table>
           <p>The frameworks did not change accuracy. What they gave me was structure: human review that survives a restart, typed tool calls, traces of every model call and graph step, and experiments I can rerun. The experiments also caught a gap that should not have existed: my own trace redactor was hiding rule names from the evaluation. I narrowed it, extended the parity test, and the versions matched again.</p>
           <ul class="stack" aria-label="Technology">
-            <li>Python</li><li>LangGraph</li><li>LangChain</li><li>LangSmith</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>MCP server</li><li>Docker</li><li>GitHub Actions</li><li>793 tests</li>
+            <li>Python</li><li>LangGraph</li><li>LangChain</li><li>LangSmith</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>MCP server</li><li>Docker</li><li>GitHub Actions</li><li>1,056 tests</li>
           </ul>
         </div></div>
       </article>
