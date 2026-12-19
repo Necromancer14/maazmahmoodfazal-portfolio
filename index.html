@@ -8,7 +8,7 @@
 <title>Maaz Mahmood Fazal, AI Engineer &amp; Forward Deployed Engineer</title>
 <meta name="description" content="AI Engineer and Forward Deployed Engineer. I take operations problems from discovery to AI agents running in production for insurance, healthcare, telecom, logistics and finance teams.">
 <meta property="og:title" content="Maaz Mahmood Fazal, AI Engineer &amp; Forward Deployed Engineer">
-<meta property="og:description" content="AI agents and automation in production: a certificate of insurance agent on Azure, a Saudi e-invoice desk built on LangGraph you can try live, and 100+ automated business processes.">
+<meta property="og:description" content="A certificate of insurance agent running in production on Azure, a live Saudi e-invoice desk built on LangGraph that you can try, and 100+ automated business processes.">
 <meta property="og:image" content="https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/og-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -312,8 +312,12 @@ footer { border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--m
 @media (max-width: 700px) {
   .flow-wide { display: none; }
   .flow-tall { display: block; }
-  .bar nav { display: none; }
+  .bar .wrap { flex-wrap: wrap; height: auto; gap: 0 12px; padding-top: 4px; }
   .bar .theme { margin-left: auto; }
+  .bar nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 4px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; max-height: 48px; transition: max-height .25s ease, opacity .2s ease; font-size: .95rem; }
+  .bar nav::-webkit-scrollbar { display: none; }
+  .bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+  .bar.nav-hide nav { max-height: 0; opacity: 0; overflow: hidden; }
   .live { padding: 20px 16px 16px; }
   .jobs summary { grid-template-columns: 1fr 24px; gap: 4px 12px; }
   .jobs .j-res { grid-column: 1; grid-row: 2; }
@@ -491,6 +495,12 @@ body{background-image:radial-gradient(600px circle at var(--mx,-999px) var(--my,
 @media (pointer:coarse){
 .bar a.mono,.theme,.lc-play{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
 .mail,.cinfo a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:640px){
+.runline{text-transform:none;letter-spacing:.02em;font-size:.82rem}
+.trace-h,.pt-info h4,.lc h4{font-size:.78rem;letter-spacing:.03em;text-transform:none}
+.pt-applied .mono,.lc-ex .mono,.lc-gate,.lc-dur,.lc-stop small{font-size:.75rem;letter-spacing:.02em;text-transform:none}
+.glegend{font-size:.75rem}
 }
 @media (max-width:480px){
 .case-meta p,.live-note,.lc-do li,table.eval th,table.eval td,.group-sub,figcaption{font-size:1rem}
@@ -934,6 +944,8 @@ function onScroll(){var r=TL.getBoundingClientRect(),mid=innerHeight*.6,p=Math.m
  items.forEach(function(li){var on=li.getBoundingClientRect().top<mid;li.classList.toggle('lit',on);if(on)lit++;});
  var n=Math.ceil(p*5);climb.forEach(function(s,i){s.classList.toggle('on',i<n);});}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.querySelectorAll('.bar nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t||!matchMedia('(max-width:700px)').matches)return;e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY-48,behavior:'instant'});history.replaceState(null,'',a.getAttribute('href'));});});
+(function(){var bar=document.querySelector('.bar'),ly=0;addEventListener('scroll',function(){var y=scrollY;if(y>ly+8&&y>140)bar.classList.add('nav-hide');else if(y<ly-8||y<140)bar.classList.remove('nav-hide');ly=y;},{passive:true});})();
 lay();addEventListener('resize',lay);
 var cm=document.getElementById('copymail');if(cm)cm.addEventListener('click',function(){var t='maaz.mahmood1999@gmail.com';function ok(){cm.textContent='Copied';setTimeout(function(){cm.textContent='Copy email'},1800);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){location.href='mailto:'+t});}else{location.href='mailto:'+t;}});
 // pattern library
