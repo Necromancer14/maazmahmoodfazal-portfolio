@@ -1274,7 +1274,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();else{W&&0;}
 function find(n){var a=[].slice.call(document.querySelectorAll('.case h3,.j-name'));for(var i=0;i<a.length;i++)if(a[i].firstChild.textContent.trim()===n)return a[i];}
 function idle(){out.textContent='Pick a skill above and the projects behind it show up here.';}
 function go(n){var t=find(n);if(!t)return;for(var p=t.parentNode;p;p=p.parentNode)if(p.tagName==='DETAILS')p.open=true;var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;(t.closest('.case')||t.closest('details')).scrollIntoView({behavior:calm?'auto':'smooth',block:t.closest('.case')?'start':'center'});}
-idle();ks.forEach(function(k,i){k.style.setProperty('--n',i);k.addEventListener('click',function(){var on=k.getAttribute('aria-pressed')!=='true';ks.forEach(function(x){x.setAttribute('aria-pressed','false');x.classList.toggle('dim',on&&x!==k)});kb.classList.toggle('has',on);if(!on)return idle();k.setAttribute('aria-pressed','true');
+// scrolling away clears the selection; the short wait ignores our own nudge after a tap
+var y0=null,tm;function clear(){clearTimeout(tm);y0=null;kb.classList.remove('has');ks.forEach(function(x){x.setAttribute('aria-pressed','false');x.classList.remove('dim')});idle();}
+function arm(){clearTimeout(tm);y0=null;tm=setTimeout(function(){y0=scrollY},700);}
+addEventListener('scroll',function(){if(y0!==null&&Math.abs(scrollY-y0)>80)clear()},{passive:true});
+idle();ks.forEach(function(k,i){k.style.setProperty('--n',i);k.addEventListener('click',function(){var on=k.getAttribute('aria-pressed')!=='true';ks.forEach(function(x){x.setAttribute('aria-pressed','false');x.classList.toggle('dim',on&&x!==k)});kb.classList.toggle('has',on);if(!on)return clear();arm();k.setAttribute('aria-pressed','true');
  var u=k.dataset.u?k.dataset.u.split('|'):[];out.textContent='';var b=document.createElement('b');b.textContent=k.textContent;out.appendChild(b);out.appendChild(document.createTextNode(u.length?'used in':'is in my toolkit. No project on this page lists it.'));
  u.forEach(function(n){var a=document.createElement('a');a.href='#work';a.textContent=n;a.addEventListener('click',function(e){e.preventDefault();go(n)});out.appendChild(a)});
  var d=k.getBoundingClientRect().bottom+16-out.getBoundingClientRect().top;if(d>0&&k.getBoundingClientRect().top<out.getBoundingClientRect().bottom)scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});});
