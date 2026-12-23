@@ -6,7 +6,7 @@
 
 **[Portfolio site](https://necromancer14.github.io/maazmahmoodfazal-portfolio/)** | [LinkedIn](https://www.linkedin.com/in/maaz-mahmood-fazal) | [maaz.mahmood1999@gmail.com](mailto:maaz.mahmood1999@gmail.com) | +966 53 264 4639 | Riyadh, Saudi Arabia
 
-**AI Engineer · Forward Deployed Engineer.** I take operations problems from the first discovery workshop to AI systems running in production, and I stay to keep them running. For six years I have worked the way forward-deployed engineers do: mapping the real process with the people who run it, agreeing what done means, then designing, building, deploying and supporting the solution with my team. Today that means agents where the model reads and explains, code decides, and a person approves what matters.
+**AI Engineer · Forward Deployed Engineer · Azure.** I take operations problems from the first discovery workshop to AI systems running in production, and I stay to keep them running. For six years I have worked the way forward-deployed engineers do: mapping the real process with the people who run it, agreeing what done means, then designing, building, deploying and supporting the solution with my team. Today that means agents where the model reads and explains, code decides, and a person approves what matters. My cloud is Azure: a client agent on AI Foundry, Service Bus and Cosmos DB, and my own Invoice Desk, deployed with Terraform to Container Apps and PostgreSQL.
 
 I'm looking for AI Engineer and Forward Deployed Engineer roles in Saudi Arabia, the Gulf and Europe. I'm based in Riyadh, hold a transferable iqama, and can join on 15 days' notice. Over six years: 30+ projects and 100+ business processes automated.
 
@@ -93,7 +93,8 @@ Telecom, logistics, finance, eCommerce and nonprofit clients. Nov 2020 to Feb 20
 
 - **Agents and LLMs:** Azure AI Foundry, OpenAI and Gemini APIs, MCP tool calling, RAG and vector search, UiPath Agentic Automation
 - **Automation:** UiPath (REFramework, Orchestrator), Power Automate, n8n, document processing
-- **Azure and DevOps:** Azure DevOps CI/CD, Service Bus, Cosmos DB, Blob Storage, managed identities, GitHub Actions, Docker, Git
+- **Azure cloud:** AI Foundry, Container Apps, AI Search, AI Document Intelligence, Service Bus, Cosmos DB, Blob Storage, PostgreSQL with pgvector, Key Vault, managed identities, Application Insights, Azure DevOps CI/CD
+- **DevOps and infrastructure:** Terraform, OpenTelemetry, GitHub Actions, Docker, Git
 - **Languages:** Python, SQL, VB.NET, PowerShell, REST APIs
 
 ## Certifications and education
