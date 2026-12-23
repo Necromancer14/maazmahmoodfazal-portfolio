@@ -973,7 +973,7 @@ table.eval td.pc{background:linear-gradient(90deg,color-mix(in srgb,var(--ok) 26
           </ul>
           <h4>Design decisions</h4>
           <ul class="steps cards">
-            <li><strong>The model reads, code decides.</strong> Six optional AI providers can read invoices: Gemini, Groq, OpenRouter, Ollama, Claude and OpenAI, all behind one interface. A built-in reader works with no key. Every decision comes from deterministic checks, so a wrong or manipulated extraction is caught by arithmetic and format rules. One test invoice hides an instruction aimed at the model.</li>
+            <li><strong>The model reads, code decides.</strong> Seven optional AI providers can read invoices, all behind one interface: Gemini, Groq, OpenRouter, Ollama, Claude, OpenAI and, where the server is set up for it, Azure AI Foundry. A built-in reader works with no key. Every decision comes from deterministic checks, so a wrong or manipulated extraction is caught by arithmetic and format rules. One test invoice hides an instruction aimed at the model.</li>
             <li><strong>The copilot can only suggest.</strong> It is built on read-only LangChain tools. It can suggest approve, reject or hold, and a guard written in code drops any reason that no failed check supports.</li>
             <li><strong>Rules are data.</strong> 20 rule types, including Saudi VAT number format, 15% VAT, line totals and QR code agreement, are stored in the database. Admins edit them in the portal, a dry run shows how many past decisions would change, and every change is a version that can be restored.</li>
             <li><strong>Built to be checked.</strong> 1,056 automated tests run in CI on every change. The repo has four architecture diagrams: architecture, invoice flow, data model and copilot sequence.</li>
@@ -1000,6 +1000,20 @@ table.eval td.pc{background:linear-gradient(90deg,color-mix(in srgb,var(--ok) 26
             </tbody>
           </table>
           <p>The frameworks did not change accuracy. What they gave me was structure: human review that survives a restart, typed tool calls, traces of every model call and graph step, and experiments I can rerun. The experiments also caught a gap that should not have existed: my own trace redactor was hiding rule names from the evaluation. I narrowed it, extended the parity test, and the versions matched again.</p>
+          <h4>Compared before choosing</h4>
+          <p><strong>Search.</strong> I ran the same 45 questions in English and Arabic, 35 of them answerable, through my own search and Azure AI Search. Synthetic data, one run.</p>
+          <table class="eval">
+            <thead><tr><th scope="col">Search</th><th scope="col">Right passage in the top 5</th></tr></thead>
+            <tbody>
+              <tr><td>My hybrid search</td><td>32 of 35</td></tr>
+              <tr><td>Azure AI Search, hybrid</td><td>33 of 35</td></tr>
+              <tr><td>Azure AI Search, hybrid with semantic ranker</td><td>34 of 35</td></tr>
+            </tbody>
+          </table>
+          <p>I kept my own search. This is one run on 45 questions, so it does not show that one search is better in general. Azure AI Search is not part of the live product.</p>
+          <p><strong>Reading documents.</strong> I also compared Azure AI Document Intelligence with the readers the desk already had before choosing. It is not part of the live product.</p>
+          <h4>Misread Arabic VAT numbers</h4>
+          <p>AI can misread digits in Arabic VAT numbers. I added a check in code that corrects a misread seller number from the QR code and the vendor list. It corrected 7 of 8 misread numbers, and none wrongly, on 18 synthetic images in one run.</p>
           <button class="btn full-x" type="button">Show less</button></div></details>
           
         </div></div>
