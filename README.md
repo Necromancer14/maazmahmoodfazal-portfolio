@@ -52,6 +52,10 @@ The frameworks did not change accuracy; they gave structure (durable human revie
 | Unseen questions (4-fold) | 84% | 84% |
 | Same questions asked again | 84% | 100% |
 
+## Private project
+
+**Workbay**: my own multi-tenant AI agent platform. Not deployed, private repository, walkthrough on request. Each organization sees only its own agents, and an agent is configuration plus reviewed code. Two agents work today: Invoice Desk checks supplier invoices, and Interview Kit turns a job description and an optional CV into interview questions, a blank scorecard and CV points to ask about. Interview Kit never scores, ranks or recommends a candidate, and a person approves every plan. It was tested on 25 synthetic cases, including Arabic, PDF and prompt injection: in the run whose prompt is in use, 0 violations and 25 of 25 plans sent to a person. About 4,500 unit, 120 Playwright end-to-end and 370 database security tests, and 0 unsafe auto-approvals on 95 synthetic invoices. TypeScript, React, Cloudflare Workers, Supabase with row-level security. Built with Claude Code from a written plan, with my own rules, hooks and review steps.
+
 ## Delivery at Oz
 
 Insurance and healthcare automation for a US client, with HIPAA-aware handling of PHI. Feb 2026 to present.
