@@ -27,11 +27,11 @@ flowchart LR
 
 Runs on Azure Service Bus, Cosmos DB for the audit trail, Blob Storage for the PDFs, and managed identities between services.
 
-## Public code
-
-Client work sits behind security, so this is the code I can show.
+## Own product
 
 **[Invoice Desk](https://github.com/Necromancer14/invoice-desk)** ([demo video](https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/invoice-desk-v2-demo.mp4), [live demo](https://invoice-desk-ct8w.onrender.com) (free hosting: about 20 seconds to wake up, then loads instantly)): a Saudi e-invoice review desk. It reads English and Arabic invoices from text, PDFs, photos and UBL XML and checks them against ZATCA e-invoicing fields, a vendor master and purchase orders. The model reads and explains. Code decides. A person approves. The live demo runs the LangGraph engine end to end: an invoice that needs review pauses at an interrupt, and Approve resumes it from a saved checkpoint. The review screen is verdict first, in English and Arabic, and marks the evidence on the original invoice. Seven optional AI providers can read invoices, with Azure AI Foundry offered only where the server is set up for it; a LangChain copilot with read-only tools can only suggest; LangSmith traces every step. Includes 20 rule types as versioned data, full Arabic with a right-to-left layout, an MCP server, an audit log, month-end Excel reports in English and Arabic, about 2,000 tests in CI and four architecture diagrams. Deployed to Azure with Terraform (Container Apps, PostgreSQL with pgvector, Key Vault, Azure AI Foundry, Application Insights), separate from the public demo, which runs on Render with SQLite and keyword search. Python, FastAPI, React, TypeScript.
+
+The code is private while I prepare it as a product. Happy to walk through it on a call. The link above opens a public overview with screenshots, diagrams and a sample Excel report.
 
 | Synthetic test (LangSmith experiments) | Hand-built | LangChain + LangGraph |
 |---|---|---|
@@ -44,6 +44,10 @@ Client work sits behind security, so this is the code I can show.
 The frameworks did not change accuracy; they gave structure (durable human review, typed tools, traces, repeatable experiments) for about 18% more tokens in the agent loop. The data is synthetic and the AI samples are small.
 
 [Watch the 90-second demo](https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/invoice-desk-v2-demo.mp4)
+
+## Public code
+
+Client work sits behind security, so this is the code I can show.
 
 **[feedback-agent](https://github.com/Necromancer14/feedback-agent)**: a help-desk agent that answers from a knowledge base, abstains when nothing fits, and learns from thumbs up, thumbs down and corrections. It has 19 tests and a cross-validated evaluation, and the README reports the result as it came out.
 
