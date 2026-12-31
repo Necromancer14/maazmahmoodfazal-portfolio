@@ -31,6 +31,8 @@ Runs on Azure Service Bus, Cosmos DB for the audit trail, Blob Storage for the P
 
 **[Invoice Desk](https://github.com/Necromancer14/invoice-desk)** ([demo video](https://necromancer14.github.io/maazmahmoodfazal-portfolio/assets/invoice-desk-v2-demo.mp4), [live demo](https://invoice-desk-ct8w.onrender.com) (free hosting: about 20 seconds to wake up, then loads instantly)): a Saudi e-invoice review desk. It reads English and Arabic invoices from text, PDFs, photos and UBL XML and checks them against ZATCA e-invoicing fields, a vendor master and purchase orders. The model reads and explains. Code decides. A person approves. The live demo runs the LangGraph engine end to end: an invoice that needs review pauses at an interrupt, and Approve resumes it from a saved checkpoint. The review screen is verdict first, in English and Arabic, and marks the evidence on the original invoice. Seven optional AI providers can read invoices, with Azure AI Foundry offered only where the server is set up for it; a LangChain copilot with read-only tools can only suggest; LangSmith traces every step. Includes 20 rule types as versioned data, full Arabic with a right-to-left layout, an MCP server, an audit log, month-end Excel reports in English and Arabic, about 2,000 tests in CI and four architecture diagrams. Deployed to Azure with Terraform (Container Apps, PostgreSQL with pgvector, Key Vault, Azure AI Foundry, Application Insights), separate from the public demo, which runs on Render with SQLite and keyword search. Python, FastAPI, React, TypeScript.
 
+Kubernetes exercise: I also ran it on Azure Kubernetes Service with Terraform and the project's own Helm chart, then deleted the cluster. It autoscaled from 1 to 3 pods under a load test (35,534 requests, 0 errors), and I practised a rollout, a broken release and a rollback. A short exercise with synthetic data and one test run. The live product does not run on Kubernetes.
+
 The code is private while I prepare it as a product. Happy to walk through it on a call. The link above opens a public overview with screenshots, diagrams and a sample Excel report.
 
 | Synthetic test (LangSmith experiments) | Hand-built | LangChain + LangGraph |
@@ -101,7 +103,7 @@ Telecom, logistics, finance, eCommerce and nonprofit clients. Nov 2020 to Feb 20
 
 - **Agents and LLMs:** Azure AI Foundry, OpenAI and Gemini APIs, MCP tool calling, RAG and vector search, UiPath Agentic Automation
 - **Automation:** UiPath (REFramework, Orchestrator), Power Automate, n8n, document processing
-- **Azure cloud:** AI Foundry, Container Apps, AI Search, AI Document Intelligence, Service Bus, Cosmos DB, Blob Storage, PostgreSQL with pgvector, Key Vault, managed identities, Application Insights, Azure DevOps CI/CD
+- **Azure cloud:** AI Foundry, Container Apps, Kubernetes (AKS), Helm, AI Search, AI Document Intelligence, Service Bus, Cosmos DB, Blob Storage, PostgreSQL with pgvector, Key Vault, managed identities, Application Insights, Azure DevOps CI/CD
 - **DevOps and infrastructure:** Terraform, OpenTelemetry, GitHub Actions, Docker, Git
 - **Languages:** Python, SQL, VB.NET, PowerShell, REST APIs
 
