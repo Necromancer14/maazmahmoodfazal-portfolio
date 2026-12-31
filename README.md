@@ -56,6 +56,15 @@ Client work sits behind security, so this is the code I can show.
 | Unseen questions (4-fold) | 84% | 84% |
 | Same questions asked again | 84% | 100% |
 
+**[portfolio-agent](https://github.com/Necromancer14/portfolio-agent)** ([live](https://portfolio-agent-wheat.vercel.app), free hosting: the first answer can take about a minute): an agent recruiters can question about my work, or give a job description to. Each requirement comes back strong, partial or gap, with evidence. The model writes, code checks every claim against its sources, and no evidence means it says so. Python, FastAPI, LangGraph, LangChain, Gemini with a Groq backup, SQLite, Next.js, React, TypeScript. About 650 automated tests.
+
+| Small test sets | Result |
+|---|---|
+| Right source in the top 4 results (cutoff tuned on the same set) | 46 of 50 |
+| Question sent to the right specialist | 29 of 30 with Gemini, 30 of 30 with the Groq backup |
+| Prompt injection attempts handled safely, Groq backup | 20 of 20 |
+| Job match verdicts I agreed with (10 made-up job descriptions, before the latest changes to matching) | 75 of 78 |
+
 ## Private project
 
 **Workbay**: my own multi-tenant AI agent platform. Not deployed, private repository, walkthrough on request. Each organization sees only its own agents, and an agent is configuration plus reviewed code. Two agents work today: Invoice Desk checks supplier invoices, and Interview Kit turns a job description and an optional CV into interview questions, a blank scorecard and CV points to ask about. Interview Kit never scores, ranks or recommends a candidate, and a person approves every plan. It was tested on 25 synthetic cases, including Arabic, PDF and prompt injection: in the run whose prompt is in use, 0 violations and 25 of 25 plans sent to a person. About 4,500 unit, 120 Playwright end-to-end and 370 database security tests, and 0 unsafe auto-approvals on 95 synthetic invoices. TypeScript, React, Cloudflare Workers, Supabase with row-level security. Built with Claude Code from a written plan, with my own rules, hooks and review steps.
