@@ -58,6 +58,15 @@ Client work sits behind security, so this is the code I can show.
 | Unseen questions (4-fold) | 84% | 84% |
 | Same questions asked again | 84% | 100% |
 
+**[portfolio-agent](https://github.com/Necromancer14/portfolio-agent)** ([live](https://portfolio-agent-wheat.vercel.app), free hosting: the first answer can take about a minute): an agent recruiters can question about my work, or give a job description to. Each requirement comes back strong, partial or gap, with evidence. The model writes, code checks every claim against its sources, and no evidence means it says so. Python, FastAPI, LangGraph, LangChain, Gemini with a Groq backup, SQLite, Next.js, React, TypeScript. More than 880 backend tests, plus frontend and browser tests.
+
+| Small test sets | Result |
+|---|---|
+| Right source in the top 4 results (cutoff tuned on the same set) | 54 of 57 |
+| Question sent to the right specialist | 29 of 30 with Gemini, 30 of 30 with the Groq backup |
+| Prompt injection attempts handled safely | 20 of 20 with Gemini, 20 of 20 with the Groq backup |
+| Job match verdicts I agreed with (10 made-up job descriptions, before the latest changes to matching) | 75 of 78 |
+
 ## Private project
 
 **Workbay** ([public demo](https://workbay-demo.pages.dev)): my own multi-tenant AI agent platform. Public demo with made-up data. The full platform isn't deployed, and the code is private. I'm happy to walk you through it on a call. Each organization sees only its own agents, and an agent is configuration plus reviewed code. Two agents work today. The first checks supplier invoices. It shares the Invoice Desk name with my live product, but it's a separate build inside Workbay. Workbay's invoice agent was ported from my Python project to TypeScript, with the Python tests serving as the specification. The second, Interview Kit, turns a job description and an optional CV into interview questions, a blank scorecard and CV points to ask about. Interview Kit never scores, ranks or recommends a candidate, and a person approves every plan. It was tested on 25 synthetic cases, including Arabic, PDF and prompt injection: in the run whose prompt is in use, 0 violations and 25 of 25 plans sent to a person. Whoever starts a run or answers its question can't approve it (a small team can switch this off, and those approvals are marked). Above a set amount two different people must approve, and a corrected value goes through the rules again and then to someone else. Only one of two copies of the same document can be approved, a chosen share of automatic approvals is also checked by a person. The database enforces who may approve, and decisions are written to an audit log. 5,387 unit, 222 Playwright browser and 737 database security tests, and 0 unsafe auto-approvals on 95 synthetic invoices. TypeScript, React, Cloudflare Workers, Supabase with row-level security. Built with Claude Code from a written plan, with my own rules, hooks and review steps.
